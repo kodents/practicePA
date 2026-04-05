@@ -29,7 +29,7 @@ jobs:
       run: dotnet build practice.sln --no-restore --configuration Release
 
     - name: Run tests
-      run: dotnet test practice.sln --no-build --verbosity normal --logger trx --results-directory ./TestResults
+      run: dotnet test practice.sln --no-build --configuration Release --verbosity normal --logger trx --results-directory ./TestResults
 
     - name: Upload test results
       uses: actions/upload-artifact@v4
