@@ -31,7 +31,7 @@ namespace PerformanceAnalysis.Tests
             {
                 new() { GroupId = 1, GroupName = "Группа 1", LeaderName = "Иванов", LeaderScore = 100 }
             };
-            var mockDapper = new Mock<IDapperExecutor>();
+            var mockDapper = new Mock<IDapperExecutor>(); 
             mockDapper
                 .Setup(x => x.QueryAsync<GroupLeadersAndLaggardsItem>(It.IsAny<string>(), It.IsAny<object?>()))
                 .ReturnsAsync(expected);
