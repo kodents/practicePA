@@ -11,38 +11,26 @@ env:
   DOCKER_TAG: ${{ github.sha }}
 
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
-    
+
     steps:
     - uses: actions/checkout@v4
-    
+
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 8.0.x
-    
+
     - name: Restore dependencies
       run: dotnet restore practice.sln
-    
+
     - name: Build
       run: dotnet build practice.sln --no-restore --configuration Release
 
-  test:
-    needs: build
-    runs-on: ubuntu-latest
-    
-    steps:
-    - uses: actions/checkout@v4
-    
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: 8.0.X
-    
     - name: Run tests
-      run: dotnet test PerformanceAnalysis.Tests/PerformanceAnalysis.Tests.csproj --no-restore --verbosity normal --logger trx --results-directory ./TestResults
-      
+      run: dotnet test practice.sln --no-build --verbosity normal --logger trx --results-directory ./TestResults
+
     - name: Upload test results
       uses: actions/upload-artifact@v4
       if: always()
@@ -51,7 +39,7 @@ jobs:
         path: TestResults/**/*.trx
 
   publish:
-    needs: test
+    needs: build-and-test
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     
